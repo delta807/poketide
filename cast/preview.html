@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cast preview</title>
+<!-- Draws the cast through poketide's own sprite engine. Serve the repository root and open /cast/preview.html. -->
+<base href="../">
+<style>
+@font-face{font-family:Nun;src:url(assets/fonts/Nunito.ttf);font-weight:200 1000}
+body{margin:0;background:#173a44;color:#fbe9cd;font:700 16px/1.4 Nun,sans-serif;display:flex;flex-direction:column;min-height:100dvh}
+canvas{width:100%;flex:1;min-height:0;image-rendering:pixelated;touch-action:none}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:#0f2a32;border:2px solid #3b6470;border-radius:8px;padding:8px 14px;min-height:44px}
+button[aria-pressed=true]{background:#ffab3d;color:#1c1220;border-color:#ffab3d}
+</style>
+<canvas id="c"></canvas><nav id="who"></nav><nav id="what"></nav>
+<script src="js/core/util.js"></script>
+<script>G.Settings = { get: () => false }; G.SPRITE_META = {}; G.DEX = []; G.DEX_BY = {};</script>
+<script src="js/data/cast.js"></script><script src="js/core/sprites.js"></script>
+<script>
+const cv = document.getElementById('c'), g = cv.getContext('2d'); let pick = G.CAST[0], a, x = 0, y = 0, tx = 0, ty = 0, last = 0;
+const btn = (box, label, on) => { const b = document.createElement('button'); b.textContent = label; b.onclick = on; document.getElementById(box).append(b); return b; };
+const who = G.CAST.map(c => [c, btn('who', c.name, () => choose(c))]);
+function choose(c) { pick = c; a = new G.Sprites.Animator(c.dex, 1); G.Sprites.preload([c.dex]); who.forEach(([k, b]) => b.setAttribute('aria-pressed', k === c)); }
+for (const n of ['Attack', 'Shoot', 'Charge', 'Hurt', 'Faint']) btn('what', n, () => a.play(n, { hold: n === 'Faint' }));
+btn('what', 'Stand up', () => a = new G.Sprites.Animator(pick.dex, 1));
+function size() { const k = Math.max(1, Math.floor(Math.min(cv.clientWidth / 260, cv.clientHeight / 240) * devicePixelRatio)); cv.width = cv.clientWidth * devicePixelRatio / k; cv.height = cv.clientHeight * devicePixelRatio / k; x = tx = cv.width / 2; y = ty = cv.height * .72; }
+cv.onpointerdown = cv.onpointermove = e => { if (e.type === 'pointerdown' || e.buttons) { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) * cv.width / r.width; ty = (e.clientY - r.top) * cv.height / r.height; } };
+addEventListener('resize', size);
+function step(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; const dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy);
+  if (d > 3 && !a.busy() && !a.done) { a.dir = G.Sprites.dirFromAngle(Math.atan2(dy, dx)); x += dx / d * 95 * dt; y += dy / d * 95 * dt; a.loop('Walk'); } else a.loop('Idle');
+  a.update(dt); g.imageSmoothingEnabled = false; g.fillStyle = '#5f8f5a'; g.fillRect(0, 0, cv.width, cv.height); G.Sprites.drawShadow(g, pick.dex, x, y); a.draw(g, x, y); requestAnimationFrame(step); }
+size(); choose(pick); requestAnimationFrame(step);
+</script>
