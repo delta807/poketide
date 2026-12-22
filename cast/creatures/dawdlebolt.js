@@ -53,7 +53,7 @@ void creature(vec3 p){
  for(int i=0;i<8;i++){vec3 g=p-J[23+i];add(cap(g,vec3(0,.10,0),vec3(0,-.02,0),.008,.036),RAIN,vec3(0));}
 }
 float paint(float m,vec3 q){
- if(m==SLUG&&q.z<49.){float n=noise(vec3(abs(q.x)*4.6+(q.x>0.?7.3:0.),q.y*4.6,q.z*3.6));float w=noise(vec3(abs(q.x)*2.+9.,q.y*2.,q.z*2.));return n>.60+.16*w-.10*smoothstep(.25,.6,q.y)?SPOT:SLUG;}
+ if(m==SLUG&&q.z<49.){if(q.z>.45&&abs(q.x)<.19)return SLUG;float n=noise(vec3(abs(q.x)*4.6+(q.x>0.?7.3:0.),q.y*4.6,q.z*3.6));float w=noise(vec3(abs(q.x)*2.+9.,q.y*2.,q.z*2.));return n>.60+.16*w-.10*smoothstep(.25,.6,q.y)?SPOT:SLUG;}
  if(m==SLUG&&q.y>.10&&q.z==50.){float n=noise(vec3(q.x*6.+4.,q.y*6.,1.3));return n>.62?SPOT:SLUG;}
  if(m==CLOUD){float d=9.;if(P[11]>.5){if(q.z>.16){vec2 k=q.xy-vec2(-.04+.02*sin(P[7]),.0);vec2 A=vec2(.52,.16),B=vec2(.02,-.17),C=vec2(.10,.13),D=vec2(-.46,-.10);float h=clamp(dot(k-A,B-A)/dot(B-A,B-A),0.,1.);d=length(k-A-(B-A)*h)-.085;h=clamp(dot(k-B,C-B)/dot(C-B,C-B),0.,1.);d=min(d,length(k-B-(C-B)*h)-.075);h=clamp(dot(k-C,D-C)/dot(D-C,D-C),0.,1.);d=min(d,length(k-C-(D-C)*h)-mix(.085,.03,h));}}
   else if(q.z>.16&&q.x<.56){vec2 a;float th=2.35;for(int i=0;i<13;i++){float f=float(i);bool o=mod(f,2.)<.5;th-=o?.98:.02;float R=(.50-.034*f)*(o?1.12:.76)+.016*sin(f*5.+P[7]);th+=o?0.:-.02;vec2 b=vec2(-.03+sin(th+(o?0.:.42))*R,.02+cos(th+(o?0.:.42))*R);
