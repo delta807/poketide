@@ -1,0 +1,10 @@
+<!doctype html><body style="margin:0;background:#000"><canvas id=c style="width:100vw;height:100vh;image-rendering:pixelated"></canvas>
+<script src="../js/math.js"></script><script src="../js/sim.js"></script><script src="../js/gl.js"></script><script src="../js/textures.js"></script><script src="../js/models.js"></script><script src="../js/render.js"></script>
+<script>
+const view=HH.createView(document.getElementById('c'));
+/* Runs the fight to a named moment and draws one frame. */
+window.shot=(o)=>{const S=HH.Sim.create('casual',{phase:o.phase||1,seed:3});view.reset();const h=innerHeight,w=innerWidth,k=256/Math.min(w,h);view.G.resize(Math.round(w*k),Math.round(h*k));
+ S.player.x=o.x??-4;S.player.hp=99;if(o.attack)S.titan.bag=[o.attack];S.titan.last=o.attack?'z':'';
+ const n=Math.round((o.t||0)*60);let g=false;for(let i=0;i<n;i++){const inp={mx:0};if(o.guard&&!g&&S.titan.state==='fight'&&S.t>4){S.titan.guard=1;S.lanterns.push({state:'back',t:.4,from:[0,5,0],x:0,y:0,z:0});g=true}if(o.swing&&i===n-5)inp.hit=true;if(o.jump&&i===n-14)inp.jump=true;if(o.run)inp.mx=o.run;S.player.inv=S.player.inv>1?0:S.player.inv;HH.Sim.step(S,inp);S.events.forEach(view.event);S.events=[];view.update(S,1/60,o.title?'title':'play')}
+ view.draw(S);return JSON.stringify({st:S.titan.state,last:S.titan.last,marks:S.marks.length})};
+</script>

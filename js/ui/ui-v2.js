@@ -311,7 +311,7 @@ G.UIV2 = (() => {
       playDialog.append(option);
     };
     addOption(opener, G.L('online.mode.classic'), G.L('atlas.choosePartner'), () => openPicker('menu'), true);
-    for (const go of ['daily', 'endless', 'random']) {
+    for (const go of ['daily', 'endless', 'modes', 'random']) {
       const source = document.querySelector(`#scr-menu [data-go="${go}"]`);
       if (!source?.getClientRects().length || source.disabled) continue;
       const label = go === 'random' ? G.L('research.random') : source.querySelector(':scope > span:not(.mi-ico)').textContent;

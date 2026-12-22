@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hollowhorn</title>
+<meta name="claude:search" content="Hollowhorn is a one-boss action platformer in the style of early PlayStation games. A giant horned titan fills the screen while a small courier jumps between ruined platforms, dodges its fists, fire and falling lanterns, and hits back with a bell hammer. Three phases, two difficulties, touch controls for phones, keyboard and gamepad. Also: boss rush, boss fight, titan battle, 3D retro platform game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#16272a">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Jersey+20&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<div id="game">
+  <main id="stage">
+    <canvas id="view" aria-label="The fight against Hollowhorn"></canvas>
+    <div id="flash"></div>
+    <div id="hud">
+      <div id="hearts" aria-label="Hearts"></div>
+      <div id="boss"><b>Hollowhorn</b><div id="hp"><i id="hpLag"></i><i id="hpNow"></i><s></s><s></s></div><div id="guard"><i id="guardNow"></i></div></div>
+      <button id="pause" data-act="resume" aria-label="Pause"><svg viewBox="0 0 16 16"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+    </div>
+    <div id="nums"></div>
+    <p id="card" aria-live="polite"></p>
+    <p id="tip" aria-live="polite"></p>
+  </main>
+  <div id="deck">
+    <div id="zone"><div id="base"><svg viewBox="0 0 100 100"><path d="M14 50l12-9v18zM86 50l-12-9v18zM50 86l-9-12h18z"/></svg><div id="knob"></div></div></div>
+    <div id="buttons">
+      <button id="bDash" aria-label="Dash"><svg viewBox="0 0 24 24"><path d="M3 5h4l6 7-6 7H3l6-7zM12 5h4l6 7-6 7h-4l6-7z"/></svg><span>Dash</span></button>
+      <button id="bHit" aria-label="Hit"><svg viewBox="0 0 24 24"><path d="M10 2h4v2c4 1 5 4 5 8v4l2 3H3l2-3v-4c0-4 1-7 5-8zM9 20h6v2H9z"/></svg><span>Hit</span></button>
+      <button id="bJump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg><span>Jump</span></button>
+    </div>
+  </div>
+
+  <section id="title" class="screen">
+    <h1>Hollowhorn</h1>
+    <p>It took every lantern in the valley. You have a bell on a stick.</p>
+    <div class="row"><button class="go" data-go="casual">Casual<small>6 hearts, longer openings</small></button><button class="go hard" data-go="titan">Titan<small>5 hearts, faster, tougher</small></button></div>
+    <div class="row small"><button data-act="help">How to play</button><button data-act="sound" id="sound">Sound on</button><button data-act="full" id="full">Full screen</button><button data-act="menu" id="toMenu">PokéTide menu</button></div>
+    <p id="best"></p>
+  </section>
+
+  <section id="help" class="screen panel">
+    <h2>How to play</h2>
+    <dl>
+      <div><dt>Read the red</dt><dd>Red shows where it will strike. When it blinks, be somewhere else.</dd></div>
+      <div><dt>Hit what glows</dt><dd>A stuck hand glows. Hit it until the skull drops, then hit the skull.</dd></div>
+      <div><dt>Return the lanterns</dt><dd>Swing at a falling lantern to send it back at the titan.</dd></div>
+      <div><dt>Dash through</dt><dd>Nothing can hurt you during a dash. You can jump twice. Pull down to drop off a platform.</dd></div>
+    </dl>
+    <p class="keys">Keyboard: arrows or A and D to move, Space to jump, J to hit, Shift to dash, S to drop. Gamepads work too.</p>
+    <button class="go" data-act="back">Back</button>
+  </section>
+
+  <section id="paused" class="screen panel"><h2>Paused</h2><button class="go" data-act="resume">Resume</button><div class="row small"><button data-act="again">Restart fight</button><button data-act="sound">Sound on</button><button data-act="quit">Quit to title</button></div></section>
+
+  <section id="lose" class="screen"><h2>Lights out</h2><p id="loseText"></p><div class="row"><button class="go" data-act="continue" id="cont">Continue</button><button class="go hard" data-act="again" id="over">Start over</button></div><div class="row small"><button data-act="quit">Quit to title</button></div></section>
+
+  <section id="win" class="screen"><h2>The lanterns are free</h2><div id="rank"></div><p id="winText"></p><div class="row"><button class="go" data-act="again">Fight again</button><button class="go hard" data-go="titan" id="tryTitan">Try Titan</button></div><div class="row small"><button data-act="quit">Quit to title</button></div></section>
+</div>
+<script src="../js/core/mode-shell.js"></script>
+<script src="js/math.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/models.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

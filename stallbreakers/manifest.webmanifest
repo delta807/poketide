@@ -1,0 +1,12 @@
+{
+  "name": "Stallbreakers",
+  "short_name": "Stallbreakers",
+  "description": "A night market brawl for you and your friends.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1a1033",
+  "theme_color": "#1a1033",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}

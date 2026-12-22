@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bronze Hour</title>
+<meta name="claude:search" content="Bronze Hour is an original one-on-one 3D fighting game for phones and computers. Four fighters duel on a floating bronze bell at sunset, winning by parrying, sidestepping and breaking the other's stance. It has touch controls, lessons, computer opponents and matches against a friend.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#24386b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+  <canvas id="view" aria-label="The fight"></canvas>
+
+  <div id="hud" hidden>
+    <div class="side" id="p0"><div class="bar"><i class="lag"></i><i class="hp"></i></div><div class="stance"><i></i></div><div class="who"><b></b><span class="wins"></span></div></div>
+    <div id="clock">60</div>
+    <div class="side" id="p1"><div class="bar"><i class="lag"></i><i class="hp"></i></div><div class="stance"><i></i></div><div class="who"><b></b><span class="wins"></span></div></div>
+    <button id="pause" data-ui aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+    <div class="combo" id="c0"></div><div class="combo" id="c1"></div>
+    <div id="floats"></div>
+    <div id="call" aria-live="polite"></div>
+    <div id="net"></div>
+    <div id="lesson" hidden><div><b></b><p></p></div><div><div class="pips"></div><div class="timing"><i class="win"></i><i class="perf"></i><i class="mark"></i></div><small></small></div><button data-ui id="skip">Skip</button></div>
+  </div>
+
+  <div id="pads" hidden>
+    <div id="stick"><div id="knob"></div></div>
+    <div class="btn a" data-in="A"><span>Strike</span></div>
+    <div class="btn s" data-in="S"><span>Swing</span></div>
+    <div class="btn g" data-in="G"><span>Parry</span></div>
+    <div class="btn d" data-in="D"><span>Dodge</span></div>
+    <div class="btn t" data-in="T"><span>Grab</span></div>
+    <div class="btn x off" data-in="X"><span>Toll</span></div>
+  </div>
+
+  <section id="title" class="screen" data-ui>
+    <header><h1>Bronze Hour</h1><p>A parry duel at the edge of the sky.</p></header>
+    <nav>
+      <button class="main" data-go="fight">Fight</button>
+      <button data-go="friend">Play a friend</button>
+      <button data-go="climb">Climb the tower</button>
+      <button data-go="learn">Learn to parry</button>
+      <div class="row"><button class="small" data-go="spar">Sparring</button><button class="small" data-go="moves">Moves</button><button class="small" data-go="options">Options</button></div>
+    </nav>
+    <button id="tomenu" hidden>PokéTide menu</button>
+  </section>
+
+  <section id="pick" class="screen" data-ui hidden>
+    <button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="bio"><h2></h2><h3></h3><p class="line"></p><p class="tip"></p></div>
+    <div class="foot">
+      <div id="cast" role="radiogroup" aria-label="Fighter"></div>
+      <div id="levels" role="radiogroup" aria-label="Opponent"><button data-level="1">Easy</button><button data-level="2">Medium</button><button data-level="3">Hard</button></div>
+      <button class="main" id="start">Fight</button>
+    </div>
+  </section>
+
+  <section id="friend" class="screen sheet" data-ui hidden>
+    <button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2>Play a friend</h2>
+    <div id="join">
+      <label for="nick">Your name</label><input id="nick" maxlength="16" autocomplete="off" placeholder="Name">
+      <button class="main" id="host">Start a room</button>
+      <div class="or">or join theirs</div>
+      <div class="row"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code" aria-label="Room code"><button id="enter">Join</button></div>
+    </div>
+    <div id="room" hidden>
+      <div><p id="roomcode"></p><p id="roomsay"></p><claude-share></claude-share></div>
+      <div>
+        <div class="vs"><div id="meCard"></div><div id="themCard"></div></div>
+        <div id="cast2" role="radiogroup" aria-label="Fighter"></div>
+        <button class="main" id="ready">Ready</button>
+      </div>
+    </div>
+    <p id="friendsay" role="status"></p>
+  </section>
+
+  <section id="moves" class="screen sheet" data-ui hidden>
+    <button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2>What beats what</h2>
+    <div class="beats">
+      <p><i class="line"></i><b>Strike</b> is fast and straight. A sidestep beats it.</p>
+      <p><i class="arc"></i><b>Swing</b> is wide and gold. It catches sidesteps.</p>
+      <p><i class="throw"></i><b>Grab</b> flashes red. It beats Parry. Strike first, step away, or press Grab back.</p>
+      <p><i class="parry"></i><b>Parry</b>: press it just before you're hit. Hold it to block.</p>
+    </div>
+    <div class="tabs" id="movecast" role="tablist"></div>
+    <table id="movelist"><tbody></tbody></table>
+  </section>
+
+  <section id="options" class="screen sheet" data-ui hidden>
+    <button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2>Options</h2>
+    <label class="check" id="soundrow" hidden><input type="checkbox" id="o-sound"> Sound</label>
+    <label>Hits and bells <input type="range" id="o-sfx" min="0" max="1" step="0.05"></label>
+    <label>Music <input type="range" id="o-music" min="0" max="1" step="0.05"></label>
+    <label>Late parry help <output id="graceout"></output><input type="range" id="o-grace" min="2" max="6" step="1"></label>
+    <p class="note">Phones notice a tap a little late. This lets a parry count just after you're hit. The lesson can set it for you.</p>
+    <label class="check"><input type="checkbox" id="o-buzz"> Buzz on parries and hits</label>
+    <label class="check"><input type="checkbox" id="o-swap"> Swap hands: buttons on the left</label>
+    <h3>About</h3>
+    <p class="note">Bronze Hour is an original game: its own fighters, moves, arena and music. It lives in a fork of PokéTide by Mnilax (<a href="https://x.com/Mnilax">https://x.com/Mnilax</a>). Original repository: <a href="https://github.com/Mnilax/poketide">https://github.com/Mnilax/poketide</a>. 3D drawing by three.js (MIT). Lettering: Grenze by Omnibus-Type (OFL).</p>
+  </section>
+
+  <section id="stop" class="screen dim" data-ui hidden><h2>Paused</h2><nav><button class="main" id="resume">Carry on</button><button id="movesin">Moves</button><button id="leave">Leave the fight</button></nav></section>
+  <section id="end" class="screen end" data-ui hidden><h2></h2><p></p><nav><button class="main" id="again">Again</button><button id="change">Change fighter</button><button id="quit">Menu</button></nav></section>
+  <div id="load"><span>Hanging the bells</span></div>
+</div>
+<script src="../js/core/mode-shell.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
