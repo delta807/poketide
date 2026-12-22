@@ -26,6 +26,26 @@ export const CARDS = {
       <path d="M0 895H1200V1500H0Z" fill="#0d1433"/>`,
     front: `<path d="M0 985 ${'q 40 -20 80 0 t 80 0 '.repeat(8)} V1500 H0Z" fill="#0d1433"/>${dots(7, (_, i) => `<rect x="${330 - i * 22 + R() * 40}" y="${925 + i * 13}" width="${130 + i * 22 - R() * 60}" height="5" rx="2" fill="#ffe9b0" opacity="${.65 - i * .08}"/>`)}
       <g transform="translate(960 935)"><path d="M0 26 h74 l-14 22 h-46z" fill="#e2683a"/><path d="M34 22 V-34 L70 16Z" fill="#fbe9cd"/><path d="M30 22 V-22 L8 18Z" fill="#d9c7a8"/></g>`, shade: null },
+  maplop: { name: 'Maplop', tag: 'Grass', job: 'Playable · high-flyer', bg: '#f7e3b0', fg: '#25301c', hi: '#c13a24', at: [-40, -66, 1270],
+    story: 'Every autumn a few of the maple seeds in Orrin Wood take off instead of coming down. By spring they have learned to steer, more or less.',
+    moves: [['Whirl', 'Spins up its seed and hangs in the air until it gets dizzy.'], ['Cog Kick', 'Winds its hip gears and lets both feet go at once.'], ['Leaf Blower', 'Tips the propeller forward and blows you off the edge.']],
+    back: `<path d="M0 0H1200V1500H0Z" fill="#f7e3b0"/><circle cx="600" cy="520" r="452" fill="#8fcbd6"/><path d="M196 720 q100 -60 210 -20 t230 -10 t200 0 t166 40 A452 452 0 0 1 196 720Z" fill="#dc7a34"/><path d="M230 780 q120 -50 240 -14 t260 -6 t236 10 A452 452 0 0 1 230 780Z" fill="#b8452a"/>
+      ${dots(3, (_, i) => `<ellipse cx="${[330, 800, 640][i]}" cy="${[250, 330, 180][i]}" rx="${[90, 70, 50][i]}" ry="${[20, 16, 12][i]}" fill="#d9f0f0" opacity=".8"/>`)}`,
+    front: dots(13, () => { const x = 70 + R() * 1060, y = 90 + R() * 800, a = R() * 360, k = .7 + R() * .8; return Math.abs(x - 600) < 330 ? '' : `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path d="M0 0 C14 -16 46 -18 62 -4 C48 8 18 10 0 0Z" fill="${R() > .5 ? '#dc4a2c' : '#f6a935'}"/><circle r="7" fill="#8f3a12"/></g>`; }), shade: null },
+  dawdlebolt: { name: 'Dawdlebolt', tag: 'Electric', job: 'Playable · trapper', bg: '#2b3355', fg: '#f6efe0', hi: '#ffd83d', at: [75, 20, 1060],
+    story: 'It sets out for the next village every spring. People see it coming and still have time to eat lunch, wash up and bring the laundry in.',
+    moves: [['Slow Front', 'Its trail stays wet, and stings whoever steps in it.'], ['Count the Seconds', 'Lightning now. The thunder that hurts comes later.'], ['Rod', 'Lightning hits it, and for one second nothing is faster.']],
+    back: `<path d="M0 0H1200V1500H0Z" fill="#2b3355"/><circle cx="600" cy="540" r="455" fill="#e7a23c"/><circle cx="600" cy="540" r="455" fill="none" stroke="#ffd98a" stroke-width="8" stroke-dasharray="60 26"/>${dots(60, () => { const x = R() * 1240, y = R() * 940, l = 24 + R() * 34; return `<path d="M${x} ${y} l${-l * .32} ${l}" stroke="#9ad6f8" stroke-width="5" stroke-linecap="round" opacity="${.25 + R() * .4}"/>`; })}
+      <path d="M0 950 q160 -40 340 -14 t420 0 t440 -10 V1500H0Z" fill="#1c223e"/><ellipse cx="250" cy="962" rx="230" ry="17" fill="#5b83b8" opacity=".5"/><ellipse cx="190" cy="958" rx="110" ry="6" fill="#d6ecfa" opacity=".55"/>`,
+    front: '', shade: [600, 938, 420, 30] },
+  underdawn: { name: 'Underdawn', tag: 'Bedrock', job: 'Giant · boss', bg: '#24122e', fg: '#fff0dc', hi: '#ffb338', at: [-56, -52, 1300],
+    story: 'Miners once followed a light down a shaft for eleven days, sure that it was morning. On the twelfth day it turned round and sniffed them.',
+    moves: [['First Light', 'Opens its nose, and a sunrise sweeps across the arena.'], ['Undermine', 'Digs out the platforms one by one. Climb the ledges on its back.'], ['Nightfall', 'Shuts its nose tight. Follow the glow to find it.']],
+    back: `<defs><radialGradient id="u"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".35" stop-color="#f2803a" stop-opacity=".55"/><stop offset="1" stop-color="#7a2c4a" stop-opacity="0"/></radialGradient></defs><path d="M0 0H1200V1500H0Z" fill="#4a1f42"/>
+      <path d="M0 0H1200V118 q-90 34 -190 10 t-210 26 t-230 -20 t-220 22 t-200 -14 T0 150Z" fill="#24122e"/><path d="M0 210 q160 40 330 6 t420 10 t450 -16 V300 q-220 34 -440 6 t-420 14 t-340 -10Z" fill="#5c2848"/><path d="M0 420 q200 40 420 8 t780 0 V470 q-300 30 -560 6 t-640 6Z" fill="#6a3048"/>
+      <circle cx="795" cy="545" r="620" fill="url(#u)"/>${dots(34, () => `<path d="M${R() * 1200} ${R() * 880} l${5 + R() * 9} ${4 + R() * 6} l${-6 - R() * 7} ${5 + R() * 6}z" fill="#ffcf6a" opacity="${.3 + R() * .5}"/>`)}
+      <path d="M0 880 l120 -16 90 14 160 -20 210 16 190 -10 200 14 230 -16 V1500H0Z" fill="#24122e"/>`,
+    front: '', shade: [590, 905, 470, 26] },
 };
 const html = (id, c) => `<style>@font-face{font-family:Pix;src:url(${data(ROOT + '/../assets/fonts/PixelifySans.ttf')});font-weight:400 700}@font-face{font-family:Nun;src:url(${data(ROOT + '/../assets/fonts/Nunito.ttf')});font-weight:200 1000}
 *{margin:0;box-sizing:border-box}body{width:1200px;height:1500px;background:${c.bg};color:${c.fg};font-family:Nun;position:relative;overflow:hidden}svg,img{position:absolute;left:0;top:0}

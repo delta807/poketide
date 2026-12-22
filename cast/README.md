@@ -2,14 +2,16 @@
 
 Original creatures for this fork, free for any of its modes to use. They're designed and drawn from scratch: they aren't Pokémon, and none of the art comes from SpriteCollab.
 
-| Id | Name | Type | Plays like | Status |
-|---|---|---|---|---|
-| 9001 | Coalwether | Fire | Charger. A hearth-ram with burning coil horns | Done |
-| 9002 | Walloprawn | Water, Fighting | Counter-puncher. A mantis shrimp who boxes | Done |
-| 9101 | Perigaunt | Water, Flying | Giant. A wading bird carrying the moon | Done |
-| 9003 | Maplop | Grass, Flying | Aerial. Flies on a maple-seed propeller | Idea |
-| 9004 | Dawdlebolt | Electric | Trapper. A snail with a thundercloud shell | Idea |
-| 9102 | Underdawn | Ground, Fire | Giant. A star-nosed mole hunting for the sun | Idea |
+| Id | Name | Type | Plays like |
+|---|---|---|---|
+| 9001 | Coalwether | Fire | Charger. A hearth-ram with burning coil horns |
+| 9002 | Walloprawn | Water, Fighting | Counter-puncher. A mantis shrimp who boxes |
+| 9101 | Perigaunt | Water, Flying | Giant. A wading bird carrying the moon |
+| 9003 | Maplop | Grass, Flying | High-flyer. A leafhopper with a maple-seed propeller |
+| 9004 | Dawdlebolt | Electric | Trapper. A slug carrying a thunderstorm |
+| 9102 | Underdawn | Rock, Fire | Giant. A star-nosed mole made of rock layers |
+
+Their names, stories and moves are on the picture cards (`node cast/tools/cards.mjs out`). The moves are ideas: until a mode builds them, the creatures use poketide's own attacks.
 
 ## Use them in a mode
 

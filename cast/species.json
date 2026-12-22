@@ -1,5 +1,8 @@
 [
   { "id": "coalwether", "dex": 9001, "name": "Coalwether", "types": ["fire"], "hp": 108, "spd": 96, "atk": 1.1, "rarity": 2, "bst": 400, "starter": false, "gen": 10, "shadow": 1 },
   { "id": "walloprawn", "dex": 9002, "name": "Walloprawn", "types": ["water", "fighting"], "hp": 92, "spd": 108, "atk": 1.16, "rarity": 2, "bst": 400, "starter": false, "gen": 10, "shadow": 1 },
-  { "id": "perigaunt", "dex": 9101, "name": "Perigaunt", "types": ["water", "flying"], "hp": 130, "spd": 100, "atk": 1.35, "rarity": 5, "bst": 660, "starter": false, "gen": 10, "leg": true, "shadow": 2 }
+  { "id": "perigaunt", "dex": 9101, "name": "Perigaunt", "types": ["water", "flying"], "hp": 130, "spd": 100, "atk": 1.35, "rarity": 5, "bst": 660, "starter": false, "gen": 10, "leg": true, "shadow": 2 },
+  { "id": "maplop", "dex": 9003, "name": "Maplop", "types": ["grass", "flying"], "hp": 74, "spd": 124, "atk": 1.05, "rarity": 1, "bst": 400, "starter": false, "gen": 10, "shadow": 0 },
+  { "id": "dawdlebolt", "dex": 9004, "name": "Dawdlebolt", "types": ["electric"], "hp": 128, "spd": 62, "atk": 1.18, "rarity": 2, "bst": 400, "starter": false, "gen": 10, "shadow": 1 },
+  { "id": "underdawn", "dex": 9102, "name": "Underdawn", "types": ["rock", "fire"], "hp": 150, "spd": 74, "atk": 1.4, "rarity": 5, "bst": 660, "starter": false, "gen": 10, "leg": true, "shadow": 2 }
 ]
