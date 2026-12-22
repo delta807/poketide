@@ -206,13 +206,15 @@ $('#options').addEventListener('input', () => {
 input.side = store.swap;
 
 // ------------------------------------------------------------------ friends
-let room = null, link = null;
+let room = null, link = null, entry = 0;
 function openFriend() { from = 'title'; $('#nick').value = store.nick; $('#join').hidden = false; $('#room').hidden = true; say(''); marks(); show('friend'); }
 const say = (t) => { $('#friendsay').textContent = t || ''; };
-function closeRoom() { room?.close(); room = link = null; }
+function closeRoom() { entry++; room?.close(); room = link = null; }
 async function enterRoom(code, hosting) {
   store.nick = $('#nick').value.trim(); save(); closeRoom(); say('Connecting');
-  if (!globalThis.claude?.use && !(await hasRelay())) { say('Friend matches need the small server that comes with the game. On a computer on the same Wi-Fi, run "node bronze-hour/serve.mjs" and open the address it prints on both phones.'); return; }
+  const mine = entry, online = globalThis.claude?.use || await hasRelay();
+  if (mine !== entry) return;                    // they went back, or tapped again, while we were asking
+  if (!online) { say('Friend matches need the small server that comes with the game. On a computer on the same Wi-Fi, run "node bronze-hour/serve.mjs" and open the address it prints on both phones.'); return; }
   link = connect(code);
   room = lobby(link, {
     me: { name: store.nick || 'Player', ch: store.ch }, graceMs: store.grace * TICK,
