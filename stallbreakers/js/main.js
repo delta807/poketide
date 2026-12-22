@@ -29,6 +29,9 @@ let sound = store.get('sound', { music: true, sfx: true });
 const applySound = () => audio.setVolume({ music: sound.music ? 0.7 : 0, sfx: sound.sfx ? 1 : 0 });
 applySound();
 
+// Some embedded views do not allow address changes; the game works without them.
+const setUrl = u => { try { history.replaceState(null, '', u); } catch { /* embedded */ } };
+
 let session = null, screen = '', paused = false, wakeLock = null;
 
 // ---- tiny DOM helper: text is always set as text ----
@@ -226,7 +229,7 @@ function frame(now) {
 
 // ---- screens ----
 function home() {
-  leave(); history.replaceState(null, '', location.pathname + location.search); audio.music('menu'); setFight(false);
+  leave(); setUrl(location.pathname + location.search); audio.music('menu'); setFight(false);
   show('home', el('section', { class: 'screen clear home' },
     el('h1', {}, 'Stall', el('br'), 'breakers'),
     el('p', { class: 'tag' }, 'The night market is closed. The food is not.'),
@@ -297,11 +300,11 @@ function leave() { if (session) { session.close(); session = null; } paused = fa
 async function hostRoom() {
   const s = newSession(); busy('Setting up your room\u2026');
   try { await s.create(); } catch (e) { console.error(e); if (session === s) stuck('Could not open a room', 'Check that you are online, then try again.', hostRoom); return; }
-  if (session === s) { history.replaceState(null, '', '#' + s.code); roomChanged(); }
+  if (session === s) { setUrl('#' + s.code); roomChanged(); }
 }
 async function joinRoom(code) {
   const s = newSession(); busy('Looking for room ' + code + '\u2026', 'This can take a few seconds.');
-  history.replaceState(null, '', '#' + code);
+  setUrl('#' + code);
   const again = () => joinRoom(code);
   setTimeout(() => {
     if (session !== s || s.room) return;
