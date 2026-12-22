@@ -1,6 +1,6 @@
 // Tapping things in. Every change goes through act(), which updates the table at once and queues the show.
 (function () {
-  const PR = window.PR, St = PR.stage, $ = id => document.getElementById(id), KEY = 'paper-rumpus-1';
+  const PR = window.PR, PT = window.PTMode, St = PR.stage, $ = id => document.getElementById(id), KEY = 'paper-rumpus-1';
   const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
   let s = null, past = [], roster = [], queue = [], running = false, demo = false, view = null, num = '', pick = {};
   const nameOf = c => c.name || PR.CREATURES[c.puppet].name;
@@ -81,7 +81,7 @@
     menu: () => head('Menu') + `<div class="row"><button class="chip" data-do="sound" aria-pressed="${PR.sound.on}">Sound ${PR.sound.on ? 'on' : 'off'}</button><button class="chip" data-do="music" aria-pressed="${PR.sound.music}">Music ${PR.sound.music ? 'on' : 'off'}</button><button class="chip" data-do="calm" aria-pressed="${St.calm}">Calm ${St.calm ? 'on' : 'off'}</button></div>` +
       '<div class="row"><button class="btn" data-do="full">Full screen</button><button class="btn" data-do="home">New match</button></div>' +
       '<h3>How it works</h3><p>Play your card game as usual. When a creature card goes down, tap Add creature and copy its health. When it attacks, tap Attack and enter the damage. Hits worth a third of the target\'s health, or a knockout, get the big animation. Tap any creature on the stage to damage, heal, grow or move it. Tap the stage during an animation to speed it up.</p>' +
-      '<h3>Credits</h3><p>Puppets, moves, sounds and music were made for Paper Rumpus. It lives in a fork of PokéTide by Mnilax (<a href="https://x.com/Mnilax">https://x.com/Mnilax</a>). Original repository: <a href="https://github.com/Mnilax/poketide">https://github.com/Mnilax/poketide</a>. No PokéTide code or art is used in this mode.</p>',
+      '<h3>Credits</h3><p>Puppets, moves, sounds and music were made for Paper Rumpus. It lives in a fork of PokéTide by Mnilax (<a href="https://x.com/Mnilax">https://x.com/Mnilax</a>). Original repository: <a href="https://github.com/Mnilax/poketide">https://github.com/Mnilax/poketide</a>. This mode uses PokéTide\'s sound and motion settings, and none of its art.</p>',
   };
   function open(v, p) { if (p) pick = p; view = v; num = p && p.keep ? num : ''; render(true); }
   function render(fresh) {
@@ -118,7 +118,7 @@
     card: d => { view = null; $('sheet').hidden = true; act({ t: 'card', side: s.cur, id: d.v }); },
     coin: () => { close(); const heads = crypto.getRandomValues(new Uint8Array(1))[0] < 128; show([{ e: 'coin', heads }]); say(heads ? 'Heads' : 'Tails'); },
     die: () => { close(); let x; do x = crypto.getRandomValues(new Uint8Array(1))[0]; while (x >= 252); show([{ e: 'die', n: x % 6 + 1 }]); say('Rolled ' + (x % 6 + 1)); },
-    sound: () => { PR.sound.on = !PR.sound.on; render(); }, music: () => { PR.sound.music = !PR.sound.music; render(); }, calm: () => { St.calm = !St.calm; render(); },
+    sound: () => { PR.sound.on = !PR.sound.on; if (PT) PT.muted = !PR.sound.on; render(); }, poketide: () => PT.menu(), music: () => { PR.sound.music = !PR.sound.music; render(); }, calm: () => { St.calm = !St.calm; render(); },
     full: () => { const e = document.documentElement; try { (document.fullscreenElement ? document.exitFullscreen() : e.requestFullscreen()).catch(() => say('Full screen is not available here')); } catch { say('Full screen is not available here'); } },
     home, again: () => begin(s.names, s.goal), demo: runDemo, stopdemo: stopDemo,
     goal: d => { homeText(); pick.goal = +d.v; drawHome(); },
@@ -134,7 +134,7 @@
     $('home').innerHTML = `<h1>Paper Rumpus</h1><p>Play your real cards. Tap in what happens, and the puppets fight it out.</p>` +
       `<div class="row"><label>Left player<input id="p0" maxlength="14" autocomplete="off" placeholder="Orange side" value="${esc(pick.names[0])}"></label><label>Right player<input id="p1" maxlength="14" autocomplete="off" placeholder="Violet side" value="${esc(pick.names[1])}"></label></div>` +
       `<div><b>Knockouts to win</b><div class="row">${[1, 3, 4, 6].map(n => `<button class="chip" data-do="goal" data-v="${n}" aria-pressed="${pick.goal === n}">${n}</button>`).join('')}</div></div>` +
-      `<div class="row"><button class="btn go" data-do="start">Start a match</button><button class="btn" data-do="demo">Watch a demo</button></div>` + (on ? `<button class="btn dim" data-do="resume">Carry on: ${esc(old.names[0])} ${old.sides[0].score}, ${esc(old.names[1])} ${old.sides[1].score}</button>` : '');
+      `<div class="row"><button class="btn go" data-do="start">Start a match</button><button class="btn" data-do="demo">Watch a demo</button></div>` + (on ? `<button class="btn dim" data-do="resume">Carry on: ${esc(old.names[0])} ${old.sides[0].score}, ${esc(old.names[1])} ${old.sides[1].score}</button>` : '') + (PT ? '<button class="btn dim" data-do="poketide">PokéTide menu</button>' : '');
   }
   const homeText = () => { if ($('p0')) pick.names = [$('p0').value, $('p1').value]; };
   const fill = (t, a, z) => { [a, z].forEach((l, side) => l.forEach(([puppet, hp, hurt]) => { PR.apply(t, { t: 'enter', side, puppet, hp }); const S = t.sides[side], c = S.bench[S.bench.length - 1] || S.front; c.hp -= hurt || 0; })); return t; };

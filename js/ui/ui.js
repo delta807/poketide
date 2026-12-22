@@ -5,7 +5,7 @@ G.UI = (() => {
   let topbarBottom = null;
   const SCREENS = ['scr-regions', 'scr-atlas', 'scr-rift-intro', 'scr-eggs', 'scr-login', 'scr-test', 'scr-menu',
                    'scr-dex', 'scr-upgrades', 'scr-gacha', 'scr-levelup', 'scr-pause', 'scr-over',
-                   'scr-nick', 'scr-friends', 'scr-lobby', 'scr-rank', 'scr-item', 'scr-goals', 'scr-bond', 'scr-mod', 'scr-pick'];
+                   'scr-nick', 'scr-friends', 'scr-lobby', 'scr-rank', 'scr-item', 'scr-goals', 'scr-bond', 'scr-mod', 'scr-pick', 'scr-modes', 'scr-credits'];
 
   function show(id, keepMenu = false) {
     G.CardTip?.hide();

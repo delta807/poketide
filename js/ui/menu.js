@@ -48,7 +48,7 @@ G.MenuUI = (() => {
      when the file is not listed in G.ITEM_ART or fails to load. */
   const MENU_ART = { play: 'play', dex: 'dex', atlas: 'atlas', pc: 'dex', upgrades: 'upgrades', gacha: 'gacha', eggs: 'eggs', goals: 'missions', settings: 'settings', endless: 'endless', 'species-upgrades': 'species-upgrades', notebook: 'collectibles' };
   // Pixel art shipped with the feature itself (no painted menu-* file exists for these tiles).
-  const TILE_IMG = { social: 'assets/ui/menu-social.png', calendar: 'assets/ui/menu-calendar.png', clans: 'assets/ui/menu-clans.png' };
+  const TILE_IMG = { social: 'assets/ui/menu-social.png', calendar: 'assets/ui/menu-calendar.png', clans: 'assets/ui/menu-clans.png', modes: 'assets/ui/menu-modes.png', credits: 'assets/ui/menu-credits.png' };
   // Tile art that ships a 64 px @2x twin (the Clans tile): the browser picks it on dense screens, drawn pixelated like every .pix icon.
   const TILE_IMG_2X = { clans: 'assets/ui/menu-clans@2x.png' };
   function menuIcon(art, code, size) {
@@ -177,6 +177,8 @@ G.MenuUI = (() => {
         else if (go === 'eggs') G.EggsUI.open();
         else if (go === 'gacha') G.GachaUI.open();
         else if (go === 'goals') G.GoalsUI.open();
+        else if (go === 'modes') G.ModesUI.open();
+        else if (go === 'credits') G.CreditsUI.open();
         else if (go === 'discord') G.ContactUI.openDiscord();
         // T018: the player wiki is a static section of the site; it opens in a new tab (Telegram: its own link opener).
         else if (go === 'wiki') G.ContactUI.openLink(new URL('/wiki/', location.href).href);

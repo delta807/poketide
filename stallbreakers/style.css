@@ -67,8 +67,8 @@ body.tall .home { justify-content: flex-end; }
 .home .stack { width: min(330px, 100%); display: grid; gap: 12px; margin-top: 18px; }
 body.tall .home .stack { width: 100%; max-width: 420px; }
 .home p.tag { font-size: 17px; margin-top: 10px; color: var(--paper); }
-.home .foot { display: flex; gap: 10px; }
-.home .foot .btn { flex: 1; }
+.home .foot { display: flex; flex-wrap: wrap; gap: 10px; }
+.home .foot .btn { flex: 1 1 auto; padding-inline: 6px; font-size: 15px; white-space: nowrap; }
 
 .center { text-align: center; }
 .center > .card { margin: auto; flex: none; }

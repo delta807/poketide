@@ -1,7 +1,10 @@
 # Hollowhorn
 
 A boss fight mode: one titan that fills the screen, ruined platforms to jump between, and a bell for a hammer.
-It stands on its own. It shares no code, art, names or music with the rest of this repository, and nothing outside this folder was changed.
+It opens from **More modes** in PokéTide's menu and also runs on its own. All art, names and music are original. Inside PokéTide it follows the volume, mute, vibration and reduced-motion settings through `../js/core/mode-shell.js`.
+
+This folder is one mode in a modified copy of PokéTide.
+**PokéTide by Mnilax (https://x.com/Mnilax). Original repository: https://github.com/Mnilax/poketide**
 
 Run it from the repository root with any static server, then open `/hollowhorn/`:
 

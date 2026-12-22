@@ -124,6 +124,7 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <link rel="preload" as="image" href="assets/clan-emblems/emblem-06-crown.png">
 <link rel="stylesheet" href="css/mega-pack2.css">
 <link rel="stylesheet" href="css/ui-v2.css">
+<link rel="stylesheet" href="css/modes.css">
 </head>
 <body>
 
@@ -250,6 +251,8 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
             <!-- Leaderboard under Daily challenge: the online board (shown with the cloud) and the older ranking entry
                  (behind its flag) share this slot; production never shows both. -->
             <button class="menu-item" data-go="board" style="display:none"><span data-i18n="online.boardTitle"></span><small data-i18n="online.boardSub"></small></button>
+            <!-- More modes: games on their own pages (js/data/modes.js). -->
+            <button class="menu-item" data-go="modes" type="button"><span data-i18n="menu.modes"></span><small data-i18n="menu.modesSub"></small></button>
             <button class="menu-item" data-go="endless" type="button" hidden><span data-i18n="menu.endless"></span><small data-i18n="endless.menuSub"></small></button>
             <button class="menu-item" data-go="rank"><span data-i18n="html.3937bb6237"></span><small><span data-i18n="html.1f594a1554"></span></small></button>
           </div>
@@ -294,6 +297,7 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
           <button class="menu-item" id="daily-calendar-menu" data-go="calendar" type="button" style="display:none" hidden><span class="dc-cap"></span><small class="dc-sub"></small></button>
           <button class="menu-item pt-chat-entry mg-social-src" id="chat-entry" data-go="chat" type="button" style="display:none" hidden><span class="mg-label"></span><small class="mg-sub"></small></button>
           <button class="menu-item" id="clans-entry" data-go="clans" type="button" style="display:none" hidden><span class="mg-label"></span><small class="mg-sub"></small></button>
+          <button class="menu-item" data-go="credits" type="button"><span data-i18n="menu.credits"></span><small data-i18n="menu.creditsSub"></small></button>
           <button class="menu-item mg-source" data-go="mail" style="display:none" hidden><span data-i18n="online.mail"></span><small data-i18n="online.mailSub"></small></button>
         </div>
       </section>
@@ -315,7 +319,7 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
   <button id="btn-logout" class="btn small ghost"><span data-i18n="html.e089c6496b"></span></button>
 </div>
 <div id="sound-panel" class="box sound-panel hidden"></div>
-<div id="credits-line" class="credits-line hidden"><span id="credits-official" class="credits-official"></span><span data-i18n="html.f194261c14"></span><a href="#" class="legal-link" data-legal><span data-i18n="html.20e22c4f32"></span></a></div>
+<div id="credits-line" class="credits-line hidden"><span id="credits-official" class="credits-official"></span><span data-i18n="html.f194261c14"></span><a href="#" class="legal-link" id="credits-open"><span data-i18n="menu.credits"></span></a> · <a href="#" class="legal-link" data-legal><span data-i18n="html.20e22c4f32"></span></a></div>
 
 <!-- News and changelog. -->
 <section id="scr-news" class="scr dim hidden">
@@ -485,6 +489,20 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
       <div class="tab" data-tab="profile"><span data-i18n="html.d197d56718"></span></div>
     </div>
     <div id="goals-body" class="goals-body"></div>
+  </div>
+</section>
+
+<!-- More modes and credits; see js/ui/modes-ui.js. -->
+<section id="scr-modes" class="scr dim hidden" aria-labelledby="modes-title">
+  <div class="box wide">
+    <div class="row between"><h2 id="modes-title"><span data-i18n="menu.modes"></span></h2><button class="btn small ghost" data-back><span data-i18n="html.84a715a785"></span></button></div>
+    <div id="modes-list" class="modes-list"></div>
+  </div>
+</section>
+<section id="scr-credits" class="scr dim hidden" aria-labelledby="credits-title">
+  <div class="box legal credits-box">
+    <div class="row between"><h2 id="credits-title"><span data-i18n="menu.credits"></span></h2><button class="btn small ghost" data-back><span data-i18n="html.84a715a785"></span></button></div>
+    <div id="credits-body"></div>
   </div>
 </section>
 
@@ -760,6 +778,7 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <script defer src="js/data/lang-clans-v2.js"></script>
 <script defer src="js/data/lang-menu-sub.js"></script>
 <script defer src="js/data/lang-wiki.js"></script>
+<script defer src="js/data/lang-modes.js"></script>
 <script defer src="js/data/lang-endless.js"></script>
 <script defer src="js/data/lang-menu-shelf.js"></script>
 <script defer src="js/data/lang-en-w4-11-gacha-info.js"></script>
@@ -1107,6 +1126,8 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <script defer src="js/ui/w3-5-event-dex.js"></script>
 <script defer src="js/ui/w3-10-researched.js"></script>
 <script defer src="js/ui/mega-dex-ui.js"></script>
+<script defer src="js/data/modes.js"></script>
+<script defer src="js/ui/modes-ui.js"></script>
 <script defer src="js/ui/menu.js"></script>
 <script defer src="js/ui/ui-v2.js"></script>
 <script defer src="js/ui/slots.js"></script>

@@ -9,6 +9,8 @@ import { Session, cleanCode } from './session.js';
 
 // The single-file preview has no way to reach other phones, so it only offers solo play.
 const online = !document.documentElement.hasAttribute('data-solo');
+// Settings and the way back when this runs inside PokéTide (js/core/mode-shell.js there); undefined when it stands alone.
+const PT = window.PTMode;
 const COLORS = ['#ff5d73', '#4cc3ff', '#ffd23f', '#7af08a'];
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -25,8 +27,9 @@ try { uid = sessionStorage.getItem('stallbreakers.uid'); } catch { /* private mo
 uid ||= Math.random().toString(36).slice(2, 12);
 try { sessionStorage.setItem('stallbreakers.uid', uid); } catch { /* private mode */ }
 const me = { uid, name: store.get('name', ''), ch: store.get('ch', 'wick') };
-let sound = store.get('sound', { music: true, sfx: true });
-const applySound = () => audio.setVolume({ music: sound.music ? 0.7 : 0, sfx: sound.sfx ? 1 : 0 });
+let sound = PT?.muted ? { music: false, sfx: false } : store.get('sound', { music: true, sfx: true });
+const applySound = () => audio.setVolume({ music: sound.music ? 0.7 * (PT?.level('music') ?? 1) : 0, sfx: sound.sfx ? PT?.level('sfx') ?? 1 : 0 });
+const buzz = pattern => { if (PT?.vibration !== false) navigator.vibrate?.(pattern); };
 applySound();
 
 // Some embedded views do not allow address changes; the game works without them.
@@ -119,7 +122,7 @@ function draw(s, alpha, now, names, guest) {
   const time = now / 1000;
   aimCamera(s, shownStage !== s.stage, !names); shownStage = s.stage;
   ease(s, alpha, guest);
-  const shake = fx.shake * 0.4, sx = (Math.random() - 0.5) * shake * 2, sy = (Math.random() - 0.5) * shake * 2;
+  const shake = PT?.calm ? 0 : fx.shake * 0.4, sx = (Math.random() - 0.5) * shake * 2, sy = (Math.random() - 0.5) * shake * 2;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   drawBackdrop(ctx, s.stage, { w: W, h: H, time, camX: cam.x, camY: cam.y, zoom: cam.z });
   ctx.save();
@@ -194,9 +197,9 @@ function onEvent(e, s) {
     case 'swing': play('swing', { vol: mine ? 0.9 : 0.55 }); break;
     case 'hit':
       if (e.arm) play('armor'); else play(e.kb > 15 ? 'hitHeavy' : e.kb > 8 ? 'hitMid' : 'hitLight');
-      if (session && (mine || e.a === session.mySlot)) navigator.vibrate?.(e.kb > 15 ? 45 : 16);
+      if (session && (mine || e.a === session.mySlot)) buzz(e.kb > 15 ? 45 : 16);
       break;
-    case 'ko': play('ko'); if (mine) navigator.vibrate?.([60, 40, 90]); break;
+    case 'ko': play('ko'); if (mine) buzz([60, 40, 90]); break;
     case 'over': say(session?.mySlot === e.i ? 'You win!' : 'Closing time!'); play('over'); break;
     case 'pickup': case 'charge': case 'special': case 'shoot': case 'bounce': case 'fizzle': case 'dodge': case 'mantle': case 'vent': case 'spawn': play(e.k, { vol: mine || e.i === undefined ? 0.9 : 0.6 }); break;
   }
@@ -237,12 +240,14 @@ function home() {
       online && btn('Play with friends', () => named(hostRoom), 'main'),
       online && btn('Join a room', () => joinScreen()),
       btn('Play solo', () => { me.name ||= 'You'; startSolo(); }, online ? '' : 'main'),
-      el('div', { class: 'foot' }, btn('How to play', howTo, 'ghost small'), btn(soundLabel(), toggleSound, 'ghost small')))));
+      el('div', { class: 'foot' }, btn('How to play', howTo, 'ghost small'), btn(soundLabel(), toggleSound, 'ghost small'), PT && btn('PokéTide menu', () => PT.menu(), 'ghost small')))));
 }
 const soundLabel = () => sound.music ? 'Sound on' : sound.sfx ? 'Effects only' : 'Sound off';
 function toggleSound(e) {
   sound = sound.music ? { music: false, sfx: true } : sound.sfx ? { music: false, sfx: false } : { music: true, sfx: true };
-  store.set('sound', sound); applySound(); e.target.textContent = soundLabel();
+  if (PT) PT.muted = !sound.sfx;                 // silence is PokéTide's shared mute, so it is not stored here as well
+  if (!PT || sound.sfx) store.set('sound', sound);
+  applySound(); e.target.textContent = soundLabel();
 }
 function howTo() {
   const line = (color, title, text) => el('div', {}, el('i', { style: 'background:' + color }), el('span', {}, el('b', {}, title + ' '), text));
@@ -323,7 +328,7 @@ function roomChanged() {
     if (phase !== 'fight' + r.fight.id) { phase = 'fight' + r.fight.id; seen = []; shownStage = ''; fx.clear(); show('fight'); setFight(true); audio.music(r.fight.stage); }
     return;
   }
-  if (r.phase === 'results') { if (phase !== 'results' + r.fight.id) { phase = 'results' + r.fight.id; setFight(false); audio.music('results'); } results(); return; }
+  if (r.phase === 'results') { if (phase !== 'results' + r.fight.id) { phase = 'results' + r.fight.id; setFight(false); audio.music('results'); if (r.rank[0] === session.mySlot) store.set('wins', store.get('wins', 0) + 1); } results(); return; }
   if (phase !== 'lobby') { phase = 'lobby'; setFight(false); audio.music('menu'); }
   lobby();
 }

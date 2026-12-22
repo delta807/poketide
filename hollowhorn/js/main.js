@@ -1,9 +1,10 @@
 /* Ties it together: the clock, the screens and the heads-up display. */
 (function (HH) {
   const $ = id => document.getElementById(id), { Sim, Input, Audio } = HH, body = document.body;
+  const PT = window.PTMode; // settings and the way back when this runs inside PokéTide (js/core/mode-shell.js there)
   let view = HH.createView($('view'));
   if (!view) { $('title').innerHTML = '<h2>No 3D here</h2><p>This browser has WebGL turned off, and the fight needs it. Try another browser.</p>'; return; }
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; view.calm = calm;
+  const calm = PT ? PT.calm : matchMedia('(prefers-reduced-motion: reduce)').matches; view.calm = calm;
   /* Phones can take the graphics away from a page in the background. Pause, then build everything again. */
   let lost = false;
   $('view').addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; if (screen === 'play') pause(); });
@@ -35,7 +36,7 @@
     if (e.type === 'crumble') Audio.song(S.phase);
     if (e.type === 'hit' || e.type === 'parry') number(e);
     if (e.type === 'dying') { Audio.stop(); say('card', '', 0); }
-    if (e.type === 'hurt' && navigator.vibrate) try { navigator.vibrate(35); } catch (_) { /* not allowed here */ }
+    if (e.type === 'hurt' && navigator.vibrate && !(PT && !PT.vibration)) try { navigator.vibrate(35); } catch (_) { /* not allowed here */ }
     if (e.type === 'win') endAt = clock + 0.6; if (e.type === 'lose') { Audio.stop(); endAt = clock + 1.3; }
   }
   function number(e) {
@@ -71,11 +72,11 @@
     const quiet = screen === 'title' || screen === 'help'; view.update(S, dt, quiet ? 'title' : 'play'); view.draw(S); if (screen === 'play') hud(); if (endAt && clock > endAt) finish();
   }
 
-  const setSound = v => { Audio.toggle(v); store.set('sound', v); document.querySelectorAll('[data-act=sound]').forEach(b => { b.textContent = v ? 'Sound on' : 'Sound off'; }); };
+  const setSound = v => { Audio.toggle(v); if (PT) PT.muted = !v; else store.set('sound', v); document.querySelectorAll('[data-act=sound]').forEach(b => { b.textContent = v ? 'Sound on' : 'Sound off'; }); };
   const pause = () => { if (screen === 'play' && !S.over) { go('paused'); Audio.duck(true); } else if (screen === 'paused') { go('play'); Audio.duck(false); } };
   const ACT = {
     help: () => { backTo = screen; go('help'); }, back: () => go(backTo), resume: pause, quit: () => { idle(); view.reset(); bestLine(); Audio.duck(false); Audio.song(0); go('title'); },
-    again: () => start(mode), sound: () => setSound(!Audio.on), full: () => { const d = document; if (d.fullscreenElement) d.exitFullscreen(); else d.documentElement.requestFullscreen().then(() => window.screen.orientation && window.screen.orientation.lock && window.screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); },
+    again: () => start(mode), sound: () => setSound(!Audio.on), menu: () => PT.menu(), full: () => { const d = document; if (d.fullscreenElement) d.exitFullscreen(); else d.documentElement.requestFullscreen().then(() => window.screen.orientation && window.screen.orientation.lock && window.screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); },
     continue: () => (S.phase > 1 ? start(mode, { phase: S.phase, hitsTaken: S.hitsTaken, continues: S.continues + 1, time: S.time }) : start(mode)),
   };
   /* Browsers send no click for a second finger, so taps are read from the finger lifting. */
@@ -86,9 +87,9 @@
   addEventListener('pointerdown', e => { if (e.pointerType === 'touch') body.classList.remove('nothumbs'); }, true);
   addEventListener('contextmenu', e => e.preventDefault()); document.addEventListener('gesturestart', e => e.preventDefault());
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (screen === 'play') pause(); Audio.suspend(true); } else Audio.suspend(false); });
- $('full').hidden = !document.fullscreenEnabled;
+ $('full').hidden = !document.fullscreenEnabled; $('toMenu').hidden = !PT;
   Input.attach({ zone: $('zone'), base: $('base'), knob: $('knob'), buttons: { jump: $('bJump'), hit: $('bHit'), dash: $('bDash') }, pause });
   new ResizeObserver(resize).observe($('stage'));
-  if (store.get('sound') === false) setSound(false); idle(); bestLine(); resize(); requestAnimationFrame(frame);
+  if (PT ? PT.muted : store.get('sound') === false) setSound(false); idle(); bestLine(); resize(); requestAnimationFrame(frame);
   HH.debug = { get S() { return S; }, start };
 })(globalThis.HH = globalThis.HH || {});

@@ -465,5 +465,5 @@ G.SettingsUI = (() => {
     G.DB.logout().then(() => G.Flow.toLogin());
   }
 
-  return { init, open, close, get isOpen() { return isOpen(); } };
+  return { init, open, close, creditHtml, get isOpen() { return isOpen(); } };
 })();

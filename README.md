@@ -2,11 +2,13 @@
 
 <img src=".github/readme/hero.png" alt="PokéTide — browser auto-battler" width="100%">
 
-**PokéTide by [Mnilax](https://x.com/Mnilax).**
+**PokéTide by Mnilax (https://x.com/Mnilax). Original repository: https://github.com/Mnilax/poketide**
+
+**This is a modified copy by [delta807](https://github.com/delta807/poketide). It adds [more modes](#more-modes). All changes: [FORK-CHANGES.md](FORK-CHANGES.md).**
 
 **Sprites and portraits: by the SpriteCollab artists, licensed CC BY-NC 4.0 (noncommercial use only; credit the artists). Per-file artist credits: [CREDITS.md](CREDITS.md).**
 
-[**Play at poketide.com**](https://poketide.com) · [Wiki](https://poketide.com/wiki/) · [Make your own game](#make-your-own-game) · [Inside the code](#inside-the-code) · [Run it locally](#run-it-locally)
+[**Play the original at poketide.com**](https://poketide.com) · [Wiki](https://poketide.com/wiki/) · [Make your own game](#make-your-own-game) · [Inside the code](#inside-the-code) · [Run it locally](#run-it-locally)
 
 ![JavaScript](https://img.shields.io/badge/vanilla-JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 ![No build step](https://img.shields.io/badge/build%20step-none-2ea44f?style=flat-square)
@@ -52,6 +54,7 @@ python -m http.server 8000 --bind 127.0.0.1 # open http://127.0.0.1:8000/ and pr
 | Different type matchups | [`js/data/types.js`](js/data/types.js) |
 | Lab prices and caps | [`js/data/upgrades.js`](js/data/upgrades.js) |
 | Endless wave rules | [`js/data/endless-config.js`](js/data/endless-config.js) |
+| The games under More modes | [`js/data/modes.js`](js/data/modes.js) + one folder per game |
 | Your own creatures and art | [`js/data/pokedex.js`](js/data/pokedex.js) + `assets/pokemon/<id>/` + [`js/data/sprites-meta.js`](js/data/sprites-meta.js) |
 
 A new move is one object. The `kind` picks one of 15 built-in behaviours (`projectile`, `melee`, `beam`, `orbit`, `nova`, `aura`, `buff`, `boomerang`, `chain`, `mine`, `meteor`, `turret`, `dash`, `trail`, `cone`) and the numbers tune it:
@@ -322,6 +325,20 @@ A Mega is a stronger form of your partner for the rest of the run: **+20% attack
 | **Events** | Seasonal modes and banners, such as Halloween and Fusion | yes |
 
 Clans, chat, friends, missions, achievements, a trainer card and 12 UI languages are built in as well.
+
+<a name="more-modes"></a>
+### More modes (added in this copy)
+
+**More modes** in the main menu opens separate games. Each has its own folder, characters, art and music, uses no Pokémon or SpriteCollab art, and needs no backend.
+
+| Mode | In short | Players |
+|---|---|---|
+| [**Hollowhorn**](hollowhorn/) | One giant boss in three phases | 1 |
+| [**Stallbreakers**](stallbreakers/) | A platform brawler, online by room code or against the computer | 1–4 |
+| [**Paper Rumpus**](paper-rumpus/) | A table screen that animates your real card games | 2 |
+| **Bronze Hour** | A 3D duel of sidesteps and parries. Coming soon | 1–2 |
+
+They follow PokéTide's volume, mute, vibration and reduced-motion settings through [`js/core/mode-shell.js`](js/core/mode-shell.js). The steps to add another mode are at the top of [`js/data/modes.js`](js/data/modes.js).
 
 ---
 

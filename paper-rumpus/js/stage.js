@@ -191,7 +191,7 @@
   // A drawing that lives for ms; draw gets progress 0..1
   async function show(ms, fn, o = {}) { let k = 0; const off = add({ ...o, draw: () => { c.save(); fn(k); c.restore(); } }); await tween(ms, v => k = v, 'line'); off(); }
   const mid = a => [a.x + a.ox, a.y + a.oy - 48 * a.sc * PR.CREATURES[a.puppet].size];
-  const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch { } };
+  const buzz = p => { if (window.PTMode && !window.PTMode.vibration) return; try { navigator.vibrate && navigator.vibrate(p); } catch { } };
 
   // ---------- being hit ----------
   function pop(a, str, col, size = 34) { const [x, y] = mid(a), k0 = a.front ? 1 : .62; show(950, k => { const p = Math.min(1, k * 6), s = (p < 1 ? .4 + p * .9 : 1.3 - Math.min(.3, (k - .166) * 3)) * k0; c.globalAlpha = k > .75 ? (1 - k) * 4 : 1; text(str, x, y - 26 * u - k * 34 * u, size * u * s, col, INK); }); }
@@ -356,7 +356,7 @@
   // Runs a list of events one after another. `s` is the table after all of them.
   St.run = async (s, events) => { table = s; for (const e of events) await ACT[e.e](e); St.sync(s); speed = 1; };
   St.init = canvas => {
-    cv = canvas; c = cv.getContext('2d'); St.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; St.resize(); new ResizeObserver(St.resize).observe(cv);
+    cv = canvas; c = cv.getContext('2d'); St.calm = window.PTMode ? window.PTMode.calm : matchMedia('(prefers-reduced-motion: reduce)').matches; St.resize(); new ResizeObserver(St.resize).observe(cv);
     if (!St.manual) { let was = 0; const loop = t => { St.step(was ? t - was : 16); was = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   };
 })();

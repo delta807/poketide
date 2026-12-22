@@ -2,12 +2,13 @@
 (function (HH) {
   let ac, master, music, sfx, noise, on = true, timer = 0, next = 0, step = 0, level = 0, song = null;
   const f = n => 440 * 2 ** ((n - 69) / 12);
+  const vol = kind => (window.PTMode ? window.PTMode.level(kind) : 1); // PokéTide's volume sliders, 1 at their defaults
 
   function init() {
     if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
     ac = new C(); master = ac.createDynamicsCompressor(); const out = ac.createGain(); out.gain.value = on ? 0.8 : 0; master.connect(out); out.connect(ac.destination); master.out = out;
-    music = ac.createGain(); music.gain.value = 0.34; music.connect(master); sfx = ac.createGain(); sfx.gain.value = 0.75; sfx.connect(master);
+    music = ac.createGain(); music.gain.value = 0.34 * vol('music'); music.connect(master); sfx = ac.createGain(); sfx.gain.value = 0.75 * vol('sfx'); sfx.connect(master);
     /* Short echo, like the hall effect on the old hardware. */
     const d = ac.createDelay(0.5), fb = ac.createGain(), w = ac.createGain(), lp = ac.createBiquadFilter(); d.delayTime.value = 0.19; fb.gain.value = 0.38; w.gain.value = 0.3; lp.frequency.value = 2200; music.connect(d); sfx.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(w); w.connect(master);
     noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const a = noise.getChannelData(0); let h = 0; for (let i = 0; i < a.length; i++) { if (i % 3 === 0) h = Math.random() * 2 - 1; a[i] = h; }
@@ -60,7 +61,7 @@
     init, play(e) { if (ac && FX[e.type]) try { FX[e.type](ac.currentTime + 0.001, e); } catch (_) { /* a lost sound must not stop the game */ } },
     /* 0 title, 1-3 fight phases, null for silence */
     song(l) { if (l === song) return; song = l; if (l === null) return; level = l; step = 0; if (ac) next = ac.currentTime + 0.08; clearInterval(timer); song = l === 0 ? 'title' : l; timer = setInterval(schedule, 60); },
-    stop() { song = null; clearInterval(timer); }, duck(v) { if (ac) music.gain.setTargetAtTime(v ? 0.1 : 0.34, ac.currentTime, 0.1); },
+    stop() { song = null; clearInterval(timer); }, duck(v) { if (ac) music.gain.setTargetAtTime((v ? 0.1 : 0.34) * vol('music'), ac.currentTime, 0.1); },
     toggle(v) { on = v; if (ac) master.out.gain.setTargetAtTime(v ? 0.8 : 0, ac.currentTime, 0.02); }, suspend(v) { if (ac) v ? ac.suspend() : ac.resume(); }, get on() { return on; },
   };
 })(globalThis.HH = globalThis.HH || {});

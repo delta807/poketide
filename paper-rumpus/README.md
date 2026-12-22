@@ -4,7 +4,7 @@ A companion screen for real trading card games. You play your cards at the table
 
 This folder is one mode in a fork of PokéTide.
 **PokéTide by Mnilax (https://x.com/Mnilax). Original repository: https://github.com/Mnilax/poketide**
-Paper Rumpus uses none of its code or art. The puppets, move names, sounds and music here are original.
+Paper Rumpus uses none of its art. The puppets, move names, sounds and music here are original. It opens from **More modes** in PokéTide's menu, also runs on its own, and follows PokéTide's volume, mute, vibration and reduced-motion settings through `../js/core/mode-shell.js`.
 
 ## Run it
 

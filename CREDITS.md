@@ -613,3 +613,16 @@ Distributed under SIL Open Font License 1.1; see `assets/fonts/OFL-Nunito.txt`.
 ## Third-party code
 
 PokéTide is partly based on pokesurvivor (MIT). The MIT licence text and its copyright notice are in THIRD_PARTY/ORIGINAL-LICENSE.
+
+## More modes (added in the delta807 copy)
+
+Hollowhorn (`hollowhorn/`), Stallbreakers (`stallbreakers/`), Paper Rumpus (`paper-rumpus/`) and Bronze Hour use original characters, art, music and
+sounds made for this copy. They contain no Pokémon or SpriteCollab art. The covers in `assets/modes/` are screenshots of these modes, and the menu
+icons `assets/ui/menu-modes.png` and `assets/ui/menu-credits.png` were drawn for this copy.
+
+| Part | Used by | License |
+|---|---|---|
+| Trystero, noble-secp256k1 | Stallbreakers | MIT, see `stallbreakers/vendor/LICENSES.txt` |
+| Lilita One, Nunito | Stallbreakers | SIL OFL 1.1, see `stallbreakers/fonts/LICENSES.txt` |
+| Jacquard 24, Jersey 20 | Hollowhorn, loaded from Google Fonts | SIL OFL 1.1 |
+| Bowlby One, Nunito Sans | Paper Rumpus, loaded from Google Fonts | SIL OFL 1.1 |

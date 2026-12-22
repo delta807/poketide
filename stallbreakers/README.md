@@ -2,7 +2,13 @@
 
 A casual platform brawler for two to four friends, each on their own phone. Food-stall things wake up after a night
 market closes and fight over the rooftops. The fighters, stages, art, music and sounds are original and drawn or
-synthesised in code. Nothing here uses PokéTide's sprites, names or code, so this folder works on its own.
+synthesised in code. Nothing here uses PokéTide's sprites or names.
+
+It opens from **More modes** in PokéTide's menu and also runs on its own. Inside PokéTide it follows the volume, mute,
+vibration and reduced-motion settings through `../js/core/mode-shell.js`.
+
+This folder is one mode in a modified copy of PokéTide.
+**PokéTide by Mnilax (https://x.com/Mnilax). Original repository: https://github.com/Mnilax/poketide**
 
 ## Run it
 

@@ -1,11 +1,11 @@
 // All sound is made here with WebAudio. Nothing is loaded.
 (function () {
-  const PR = window.PR; let ac, out, noise, timer, beat = 0;
-  const S = PR.sound = { on: true, music: true };
+  const PR = window.PR, PT = window.PTMode; let ac, out, sfx, music, noise, timer, beat = 0; // PT: PokéTide's own settings, when it runs inside PokéTide
+  const S = PR.sound = { on: !(PT && PT.muted), music: true };
   S.wake = () => { // must run from a tap
     if (!ac) {
       try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
-      out = ac.createGain(); out.gain.value = .5; const k = ac.createDynamicsCompressor(); out.connect(k); k.connect(ac.destination);
+      const k = ac.createDynamicsCompressor(), bus = kind => { const g = ac.createGain(); g.gain.value = .5 * (PT ? PT.level(kind) : 1); g.connect(k); return g; }; k.connect(ac.destination); sfx = out = bus('sfx'); music = bus('music');
       noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
     if (ac.state === 'suspended') ac.resume();
@@ -39,8 +39,10 @@
   const TUNE = [67, 0, 71, 74, 0, 71, 72, 0, 76, 79, 0, 0, 77, 0, 74, 71, 0, 74, 72, 67, 64, 60, 0, 0, 69, 0, 72, 77, 0, 72, 71, 0, 74, 79, 0, 74, 76, 74, 72, 71, 69, 66, 67, 0, 62, 55, 0, 0], BASS = [43, 48, 43, 48, 41, 43, 50, 43];
   function tick() {
     if (!S.on || !S.music || !ac || document.hidden) return;
+    out = music;
     const i = beat++ % 48, n = TUNE[i], hz = m => 440 * 2 ** ((m - 69) / 12);
     if (n) tone('triangle', hz(n + 12), hz(n + 12), .34, .05);
     if (i % 6 === 0) tone('sine', hz(BASS[i / 6]), hz(BASS[i / 6]), .5, .13); else if (i % 2 === 0) tone('sine', hz(BASS[(i / 6) | 0] + 19), hz(BASS[(i / 6) | 0] + 19), .16, .04);
+    out = sfx;
   }
 })();

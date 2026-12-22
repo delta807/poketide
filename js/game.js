@@ -1089,7 +1089,7 @@ G.Game = (() => {
     if (G.UI.isOpen('scr-bond') || G.UI.isOpen('scr-item')) return;
     if (state === 'ui') {
       // Esc returns from a menu sub-screen to the main menu.
-      if (G.Input.tap('escape') && !G.UI.isOpen('scr-profile') && ['scr-dex', 'scr-upgrades', 'scr-gacha', 'scr-friends', 'scr-rank', 'scr-goals'].some(G.UI.isOpen)
+      if (G.Input.tap('escape') && !G.UI.isOpen('scr-profile') && ['scr-dex', 'scr-upgrades', 'scr-gacha', 'scr-friends', 'scr-rank', 'scr-goals', 'scr-modes', 'scr-credits'].some(G.UI.isOpen)
           && document.getElementById('pull-fx').classList.contains('hidden')) {
         if (G.UI_V2_ENABLED !== true || !G.UIV2.leavePicker()) G.MenuUI.open();
       }
@@ -1815,7 +1815,8 @@ return {
   /* Browsers require a user gesture before audio can start. This entry screen unlocks audio on a tap; omit it when audio is already available. */
   tapToStart(then) {
     G.Audio.unlock();
-    if (G.Audio.canPlay()) { then(); return; }
+    // Back from one of the modes: straight to the menu. Sound then starts with the next tap (js/core/audio.js).
+    if (G.Audio.canPlay() || G.ModesUI.returning) { then(); return; }
     const el = document.getElementById('tap-start');
     el.classList.remove('hidden');
     const go = e => {
@@ -1955,6 +1956,7 @@ return {
       }
     }
     G.MenuUI.open();
+    G.ModesUI.resume();
     G.LoginUI.offerRecovery();
     G.Cloud.atMenu();
     // A co-op attempt that was abandoned on a page that went away (pagehide before the run started) left a durable
