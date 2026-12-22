@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paper Rumpus</title>
+<meta name="claude:search" content="Paper Rumpus is a companion screen for tabletop trading card games. Players sit with their real cards, tap in what was played and how much damage it did, and original paper puppets act out the fight on a toy theatre stage. It tracks health, bench, conditions, knockouts and turns, with coin flips and dice. Also known as a TCG battle animator, damage tracker or card game life counter.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b1431">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito+Sans:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene">
+    <canvas id="stage" role="img" aria-label="The stage. Tap a creature to change it."></canvas>
+    <button class="score left" data-do="score" data-side="0"><span id="n0"></span><b id="s0"></b></button>
+    <button class="score right" data-do="score" data-side="1"><span id="n1"></span><b id="s1"></b></button>
+    <button id="menu" data-do="menu" aria-label="Menu">Menu</button>
+  </div>
+  <div id="dock"></div>
+  <section id="sheet" role="dialog" aria-modal="false" tabindex="-1" hidden></section>
+  <section id="home"></section>
+  <p id="live" aria-live="polite"></p>
+</main>
+<script src="js/cast.js"></script>
+<script src="js/table.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/art.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

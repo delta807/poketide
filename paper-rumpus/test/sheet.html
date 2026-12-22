@@ -1,0 +1,4 @@
+<!DOCTYPE html><meta charset=utf8><title>Cast sheet</title><body style="margin:0;background:#7fd0c7"><canvas id=c width=1400 height=1150></canvas><script src=../js/cast.js></script><script src=../js/art.js></script><script>
+const c=document.getElementById('c').getContext('2d');let i=0;for(const id in PR.CREATURES){[0,1].forEach(m=>{c.save();c.translate(90+(i%4)*350+m*165,230+Math.floor(i/4)*260);c.scale(1.05,1.05);PR.paint(c,id,{t:1.1,m,hurt:0});c.restore()});c.fillStyle='#311';c.font='16px sans-serif';c.fillText(PR.CREATURES[id].name,60+(i%4)*350,255+Math.floor(i/4)*260);i++}
+i=0;for(const id in PR.TRICKS){const v=document.createElement('canvas');PR.portrait(v,id,180,180);c.drawImage(v,20+i++*196,860,180,180)}
+</script>
