@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stallbreakers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="A night market brawl for you and your friends. Open the link, pick a fighter, throw a bun.">
+<meta name="theme-color" content="#1a1033">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+
+<div id="pad" hidden>
+  <div id="stick"><i></i></div>
+  <button class="pad-btn" id="b-jump" data-b="1" tabindex="-1" aria-label="Jump"><svg viewBox="0 0 40 40"><path d="M20 7 33 21h-8v12H15V21H7z"/></svg></button>
+  <button class="pad-btn" id="b-hit" data-b="2" tabindex="-1" aria-label="Hit"><svg viewBox="0 0 40 40"><path d="M10 19c0-3 2-4 4-4v-2c0-3 5-3 5-1 1-3 6-3 6 0 1-2 6-2 6 2v11c0 6-4 9-10 9s-9-3-10-8c-2-2-1-5-1-7z"/></svg></button>
+  <button class="pad-btn" id="b-special" data-b="4" tabindex="-1" aria-label="Special"><svg viewBox="0 0 40 40"><path d="m20 5 4.6 10L35 16.500l-8 7.300L29.500 35 20 29.200 10.500 35 13 23.800l-8-7.300L15.400 15z"/></svg></button>
+  <button class="pad-btn" id="b-dodge" data-b="8" tabindex="-1" aria-label="Dodge"><svg viewBox="0 0 40 40"><path d="M6 13h14l-4-5h7l8 12-8 12h-7l4-5H9l5-7z"/></svg></button>
+</div>
+
+<button id="btn-menu" class="corner" hidden aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+<div id="banner" role="status"></div>
+
+<main id="ui"></main>
+<noscript>Stallbreakers needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
