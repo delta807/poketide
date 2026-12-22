@@ -7,13 +7,13 @@ G.I18n.register('en', {
   'modes.hollowhorn.text': 'One giant boss and three phases. Jump, dodge and hit what glows.', 'modes.hollowhorn.players': '1 player',
   'modes.stallbreakers.text': 'Knock your friends off the night market rooftops, online or against the computer.', 'modes.stallbreakers.players': '1 to 4 players',
   'modes.paper-rumpus.text': 'Play your real trading cards. Paper puppets act out every attack.', 'modes.paper-rumpus.players': '2 players at one table',
-  'modes.bronze-hour.text': 'A 3D duel of sidesteps, parries and launchers.', 'modes.bronze-hour.players': '1 to 2 players',
+  'modes.bronze-hour.text': 'A 3D duel of sidesteps, parries and launchers.', 'modes.bronze-hour.players': '1 player',
   'credits.game': 'PokéTide', 'credits.gameText': 'The game this one is built on.', 'credits.license': 'License', 'credits.notice': 'Notices',
   'credits.fork': 'This version', 'credits.forkText': 'A modified copy by {0}. It adds More modes and this Credits window.', 'credits.changes': 'Full list of changes',
   'credits.art': 'Sprites, portraits, data and font',
   'credits.modes': 'More modes',
   'credits.modesText': 'Hollowhorn, Stallbreakers, Paper Rumpus and Bronze Hour use their own characters, art, music and sounds. None of them contains Pokémon or SpriteCollab art.',
-  'credits.modesParts': 'Stallbreakers connects phones with Trystero and noble-secp256k1 (MIT). Fonts: Lilita One, Nunito, Jacquard 24, Jersey 20, Bowlby One and Nunito Sans (SIL OFL).',
+  'credits.modesParts': 'Stallbreakers connects phones with Trystero and noble-secp256k1 (MIT). Bronze Hour is drawn with three.js (MIT). Fonts: Lilita One, Nunito, Jacquard 24, Jersey 20, Bowlby One, Nunito Sans, Grenze and Grenze Gotisch (SIL OFL).',
   'credits.codeLicenses': 'Code licenses', 'credits.fontLicenses': 'Font licenses',
   'credits.pokemon': 'Pokémon'
 });

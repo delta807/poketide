@@ -10,7 +10,7 @@ The copy starts from original commit `9148ca1c`. [LICENSE](LICENSE), [NOTICE](NO
 
 | Files | What they are |
 |---|---|
-| `hollowhorn/`, `stallbreakers/`, `paper-rumpus/` | Three new games with original characters, art and music |
+| `hollowhorn/`, `stallbreakers/`, `paper-rumpus/`, `bronze-hour/` | Four new games with original characters, art and music |
 | `js/data/modes.js`, `js/data/lang-modes.js`, `js/ui/modes-ui.js`, `css/modes.css` | The More modes and Credits windows |
 | `js/core/mode-shell.js` | Shares PokéTide's settings with the new games and leads back to the menu |
 | `assets/modes/`, `assets/ui/menu-modes.png`, `assets/ui/menu-credits.png` | Covers and menu icons |

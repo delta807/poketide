@@ -336,7 +336,7 @@ Clans, chat, friends, missions, achievements, a trainer card and 12 UI languages
 | [**Hollowhorn**](hollowhorn/) | One giant boss in three phases | 1 |
 | [**Stallbreakers**](stallbreakers/) | A platform brawler, online by room code or against the computer | 1–4 |
 | [**Paper Rumpus**](paper-rumpus/) | A table screen that animates your real card games | 2 |
-| **Bronze Hour** | A 3D duel of sidesteps and parries. Coming soon | 1–2 |
+| [**Bronze Hour**](bronze-hour/) | A 3D duel of sidesteps and parries. Friend matches need [its small server](bronze-hour/README.md#play-it) | 1–2 |
 
 They follow PokéTide's volume, mute, vibration and reduced-motion settings through [`js/core/mode-shell.js`](js/core/mode-shell.js). The steps to add another mode are at the top of [`js/data/modes.js`](js/data/modes.js).
 

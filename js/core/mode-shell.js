@@ -1,4 +1,4 @@
-/* Link between PokéTide and the modes that run on their own page (hollowhorn/, stallbreakers/, paper-rumpus/).
+/* Link between PokéTide and the modes that run on their own page (js/data/modes.js lists them).
    Each mode page loads this file before its own scripts; index.html never does. It reads the settings the player already
    chose in PokéTide, shares the mute switch, and leads back to the menu.
    A mode folder must also run without this file, so modes test for window.PTMode before they use it. */

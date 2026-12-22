@@ -11,6 +11,7 @@ import { Rollback, connect, lobby, makeCode, cleanCode, hasRelay } from './net.j
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const game = $('#game'), TICK = 1000 / 60;
+const PT = window.PTMode; // settings and the way back when this runs inside PokéTide (js/core/mode-shell.js there)
 
 const store = { ch: 2, level: 1, sfx: 0.9, music: 0.55, grace: RULES.grace, buzz: true, swap: false, nick: '', learnt: false };
 try { Object.assign(store, JSON.parse(localStorage.getItem('bronze-hour') || '{}')); } catch { /* private window */ }
@@ -18,7 +19,9 @@ const save = () => { try { localStorage.setItem('bronze-hour', JSON.stringify(st
 if (!FIGHTERS[store.ch]) store.ch = 0;
 
 const view = new View($('#view')), audio = createAudio(), input = createInput(game);
-audio.set({ sfx: store.sfx, music: store.music });
+const mix = () => { const at = (kind) => (!PT ? store[kind] : PT.muted ? 0 : store[kind] * PT.level(kind)); audio.set({ sfx: at('sfx'), music: at('music') }); };
+mix();
+view.calm = PT ? PT.calm : matchMedia('(prefers-reduced-motion: reduce)').matches; game.classList.toggle('calm', view.calm);
 if (input.touched) game.classList.add('touch');
 game.classList.toggle('swap', store.swap);
 
@@ -111,7 +114,7 @@ function lesson(e) {
   call('Good', more ? 'Late parry help turned up for this phone' : LESSONS[F.n + 1] ? 'Next: ' + LESSONS[F.n + 1].title.toLowerCase() : 'You know enough to fight', 1.6);
   setTimeout(() => { if (fight === F) learn(F.n + 1); }, 1700);
 }
-const buzz = (p) => { if (store.buzz) navigator.vibrate?.(p); };
+const buzz = (p) => { if (store.buzz && !(PT && !PT.vibration)) navigator.vibrate?.(p); };
 
 // ------------------------------------------------------------------ HUD
 let wins = '', shownClock = '';
@@ -172,6 +175,7 @@ $('#title').addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return; audio.ui('tap');
   if (go === 'learn') learn(); else if (go === 'friend') openFriend(); else if (go === 'moves') { from = 'title'; moves(store.ch); show('moves'); } else if (go === 'options') { from = 'title'; options(); show('options'); } else choose(go);
 });
+if (PT) { $('#soundrow').hidden = $('#tomenu').hidden = false; $('#tomenu').onclick = () => PT.menu(); }
 $('#levels').addEventListener('click', (e) => { const l = e.target.dataset.level; if (l) { store.level = +l; save(); marks(); audio.ui('tap'); } });
 $('#start').onclick = () => { audio.ui('start'); START[next](); };
 $$('[data-back]').forEach((b) => { b.onclick = () => { audio.ui('back'); if (screen === 'friend') closeRoom(); if (from === 'stop' && fight) { from = 'title'; show('stop'); } else show('title'); }; });
@@ -197,11 +201,12 @@ function moves(ch) {
   $('#movelist tbody').innerHTML = Object.keys(HOW).map((id) => { const m = f.moves[id]; return `<tr><td><i style="background:${id === 'X' ? TINT.toll : TINT[m.kind]}"></i>${m.name || (id === 'X' ? f.tollName : NAMES[id])}</td><td>${HOW[id]}</td><td>${WHAT[id]}</td></tr>`; }).join('');
 }
 $('#movecast').onclick = (e) => { const c = e.target.dataset.ch; if (c != null) moves(+c); };
-function options() { $('#o-sfx').value = store.sfx; $('#o-music').value = store.music; $('#o-grace').value = store.grace; $('#o-buzz').checked = store.buzz; $('#o-swap').checked = store.swap; graceText(); }
+function options() { $('#o-sfx').value = store.sfx; $('#o-music').value = store.music; $('#o-grace').value = store.grace; $('#o-buzz').checked = store.buzz; $('#o-swap').checked = store.swap; if (PT) $('#o-sound').checked = !PT.muted; graceText(); }
 const graceText = () => { $('#graceout').textContent = `${Math.round(store.grace * 100 / 6)} ms`; };
 $('#options').addEventListener('input', () => {
   store.sfx = +$('#o-sfx').value; store.music = +$('#o-music').value; store.grace = +$('#o-grace').value; store.buzz = $('#o-buzz').checked; store.swap = $('#o-swap').checked;
-  audio.set({ sfx: store.sfx, music: store.music }); game.classList.toggle('swap', store.swap); input.side = store.swap; graceText(); save();
+  if (PT) PT.muted = !$('#o-sound').checked;
+  mix(); game.classList.toggle('swap', store.swap); input.side = store.swap; graceText(); save();
 });
 input.side = store.swap;
 

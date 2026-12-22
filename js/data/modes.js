@@ -20,5 +20,5 @@ G.MODES = [
       const open = match && match.winner === null && match.sides.some(side => side.front || side.bench.length);
       return open ? ['modes.match', match.sides[0].score, match.sides[1].score] : null;
     } },
-  { id: 'bronze-hour', name: 'Bronze Hour', path: 'bronze-hour/', ready: false }
+  { id: 'bronze-hour', name: 'Bronze Hour', path: 'bronze-hour/', ready: true }
 ];

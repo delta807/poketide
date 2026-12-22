@@ -1,6 +1,11 @@
 # Bronze Hour
 
-An original one-on-one 3D parry fighter for phones and computers. It has its own fighters, moves, arena and music, and shares no code or art with the rest of this repository.
+An original one-on-one 3D parry fighter for phones and computers. It has its own fighters, moves, arena and music, and uses no art from the rest of this repository.
+
+It opens from **More modes** in PokéTide's menu and also runs on its own. Inside PokéTide it follows the volume, mute, vibration and reduced-motion settings through `../js/core/mode-shell.js`.
+
+This folder is one mode in a modified copy of PokéTide.
+**PokéTide by Mnilax (https://x.com/Mnilax). Original repository: https://github.com/Mnilax/poketide**
 
 ## Play it
 
@@ -8,7 +13,7 @@ An original one-on-one 3D parry fighter for phones and computers. It has its own
 node bronze-hour/serve.mjs
 ```
 
-Open the address it prints. Phones on the same Wi-Fi can open the same address, and **Play a friend** then links two of them with a four-letter code. Any static server also works, but without friend matches.
+Open the address it prints. Phones on the same Wi-Fi can open the same address, and **Play a friend** then links two of them with a four-letter code. Any static server also works, PokéTide's included, but without friend matches.
 
 | | Touch | Keys | Gamepad |
 |---|---|---|---|

@@ -87,7 +87,7 @@ export class View {
     const y = this.yaw + off, ex = mx - Math.sin(y) * dist, ez = mz + Math.cos(y) * dist, e = this.snap ? 1 : 1 - Math.exp(-dt * 7);
     this.look.set(lerp(this.look.x, mx, e), lerp(this.look.y, my, e), lerp(this.look.z, mz, e));
     this.eye.set(lerp(this.eye.x, ex, e), lerp(this.eye.y, h, e), lerp(this.eye.z, ez, e)); this.snap = false;
-    this.punch *= Math.exp(-dt * 6); this.shake *= Math.exp(-dt * 9);
+    this.punch *= Math.exp(-dt * 6); this.shake *= Math.exp(-dt * 9); if (this.calm) this.punch = this.shake = 0;
     c.position.copy(this.eye).lerp(this.look, this.punch);
     c.position.x += Math.sin(this.time * 71) * this.shake; c.position.y += Math.sin(this.time * 83 + 1) * this.shake;
     c.lookAt(this.look);
