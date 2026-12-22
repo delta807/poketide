@@ -205,27 +205,30 @@ const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
 // The best transport this page can use.
 export const connect = (code) => (globalThis.claude?.use ? roomTransport(code) : rtcTransport(code));
 
-// For a page hosted as a claude.ai artifact. Everyone in the room sees everyone's presence object, so seats are
-// worked out by each page from the same facts: `s: { g, w }`, where g grows with order of arrival and w is the peer
-// this page wants to play. Two pages that want each other are a pair, and later arrivals are turned away.
+// For a page hosted as a claude.ai artifact. Named rooms can be refused there, so all matches share the page's one
+// room and the code only says who is looking for whom. Everyone sees everyone's presence object, so seats are worked
+// out by each page from the same facts: `s: { c, g, w }`, where c is the code, g grows with order of arrival and w is
+// the peer this page wants to play. Two pages that want each other are a pair, and later arrivals are turned away.
 export function roomTransport(code, { settleMs = 1800, lockMs = 400, fullMs = 2500, goneMs = 8000 } = {}) {
-  let room, order = null, want = '', partner = null, lastSeen = null;
+  let room, unlisten, order = null, want = '', partner = null, lastSeen = null;
   const timers = {};
   const cancel = (name) => { clearTimeout(timers[name]); delete timers[name]; };
   const after = (name, ms, fn) => { timers[name] ??= setTimeout(() => { delete timers[name]; fn(); }, ms); };
   const { t, opened, end } = makeTransport('room', 3, () => {
     for (const name in timers) cancel(name);
-    Promise.resolve(room?.leave()).catch(noop);
+    if (typeof unlisten === 'function') unlisten();
+    if (order !== null) publish({ s: null, l: null, p: null });
   });
   t.send = (obj) => { if (t.open) publish(obj); };
   const publish = (patch) => { room.presence(patch).catch(noop); };
 
   const claimOf = (p) => ({ id: p.peer, g: p.presence.s.g, w: p.presence.s.w, p });
+  const seated = (p) => p.presence?.s?.c === code && int(p.presence.s.g, 0, 1e9);
   const look = () => {
     const viewers = room.peers().filter((p) => p.kind === 'viewer');
     return {
       self: viewers.find((p) => p.sameTab)?.peer,
-      others: viewers.filter((p) => !p.sameTab && int(p.presence?.s?.g, 0, 1e9)).map(claimOf),
+      others: viewers.filter((p) => !p.sameTab && seated(p)).map(claimOf),
     };
   };
 
@@ -250,7 +253,7 @@ export function roomTransport(code, { settleMs = 1800, lockMs = 400, fullMs = 25
       const line = [...others, { id: self, g: order }].sort((a, b) => a.g - b.g || (a.id < b.id ? -1 : 1)).slice(0, 2);
       const next = !taken && line.some((o) => o.id === self) ? line.find((o) => o.id !== self)?.id ?? '' : '';
       cancel('lock');
-      if (next !== want) { want = next; publish({ s: { g: order, w: want } }); update(); }
+      if (next !== want) { want = next; publish({ s: { c: code, g: order, w: want } }); update(); }
       return;
     }
     after('lock', lockMs, () => {
@@ -267,18 +270,14 @@ export function roomTransport(code, { settleMs = 1800, lockMs = 400, fullMs = 25
   }
 
   (async () => {
-    const api = await globalThis.claude?.use?.('room');
-    for (let tries = 0; api && !room && !t.closed && tries < 4; tries++) {
-      if (tries) await sleep(1000);
-      try { room = await api.join(`bh-${code.toLowerCase()}`); } catch (e) { if (e?.code === 'not_permitted' || e?.code === 'not_granted') break; }
-    }
-    if (t.closed) { room?.leave(); return; }
+    room = await globalThis.claude?.use?.('room');
+    if (t.closed) return;
     if (!room) { end('unavailable'); return; }
-    room.onPeers(update, () => end('failed'));
+    unlisten = room.onPeers(update, () => end('failed'));
     // Others take a second or two to show up, and joining the queue before seeing them would jump it.
     after('settle', settleMs, () => {
       order = Math.max(-1, ...look().others.map((o) => o.g)) + 1;
-      publish({ s: { g: order, w: '' } });
+      publish({ s: { c: code, g: order, w: '' } });
       update();
     });
   })().catch(() => end('unavailable'));

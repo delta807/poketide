@@ -277,19 +277,18 @@ test('names and codes', () => {
 function fakeRoom(lag = 20) {
   const pages = [];
   const page = (id) => {
-    const own = { id, view: new Map(), presence: {}, handlers: [], joined: false };
+    const own = { id, view: new Map(), presence: {}, handlers: [] };
     const deliver = () => { const peers = own.api.peers(); own.handlers.forEach((h) => h({ peers, joined: [], left: [], updated: [] })); };
     own.api = {
-      async join(name) { assert.match(name, /^[a-z0-9][a-z0-9_.-]{0,47}$/); own.joined = true; pages.push(own); for (const p of pages) p.tell(); return own.api; },
       async presence(patch) {
         const next = { ...own.presence, ...patch };
         for (const k in next) if (next[k] === null) delete next[k];
         assert.ok(JSON.stringify(next).length < 4096);
         own.presence = next; own.tell();
       },
-      peers: () => [...own.view.values()], onPeers(h) { own.handlers.push(h); setTimeout(deliver, 0); }, async leave() {
-        pages.splice(pages.indexOf(own), 1);
-        for (const p of pages) setTimeout(() => { p.view.delete(id); p.deliver(); }, lag);
+      peers: () => [...own.view.values()], onPeers(h) {
+        own.handlers.push(h); setTimeout(deliver, 0);
+        return () => { own.handlers.splice(own.handlers.indexOf(h), 1); };
       },
     };
     own.deliver = deliver;
@@ -297,9 +296,10 @@ function fakeRoom(lag = 20) {
       p.view.set(id, Object.freeze({ peer: id, isMe: true, sameTab: p === own, kind: 'viewer', presence: structuredClone(own.presence), updatedAt: 0 }));
       p.deliver();
     }, p === own ? 0 : lag); };
+    pages.push(own); for (const p of pages) p.tell();
     return own;
   };
-  return { page, agent(p) { p.view.set('agent', { peer: 'agent', isMe: false, sameTab: false, kind: 'agent', presence: { s: { g: 0, w: '' } }, updatedAt: 0 }); } };
+  return { page, agent(p) { p.view.set('agent', { peer: 'agent', isMe: false, sameTab: false, kind: 'agent', presence: { s: { c: 'BDGH', g: 0, w: '' } }, updatedAt: 0 }); } };
 }
 const flush = async (t, ms) => { for (let i = 0; i < ms; i += 10) { t.mock.timers.tick(10); for (let k = 0; k < 4; k++) await null; } };
 
@@ -336,6 +336,36 @@ test('room: first two pair up, the third is told it is full, whatever the arriva
       t.mock.timers.reset();
     }
   }
+});
+
+test('room: two codes on one page stay apart, and a page can move to another code', async (t) => {
+  t.after(() => { delete globalThis.claude; });
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
+  const fake = fakeRoom(), pages = ['a', 'b', 'c', 'd'].map((id) => fake.page(id));
+  const got = [[], [], [], []], closed = [];
+  const enter = (i, code) => {
+    globalThis.claude = { use: async () => pages[i].api };
+    const x = roomTransport(code);
+    got[i] = []; closed[i] = undefined;
+    x.onMessage = (m) => got[i].push(m); x.onClose = (r) => { closed[i] = r; };
+    return x;
+  };
+  const ts = ['BDGH', 'JMPQ', 'BDGH', 'JMPQ'].map((code, i) => enter(i, code));
+  await flush(t, 5000);
+  assert.ok(ts.every((x) => x.open));
+  ts[0].send({ l: { from: 'a' } }); ts[1].send({ l: { from: 'b' } });
+  await flush(t, 100);
+  assert.equal(got[2].at(-1).l.from, 'a');
+  assert.equal(got[3].at(-1).l.from, 'b');
+
+  ts[0].close(); ts[1].close();
+  await flush(t, 9000);
+  assert.deepEqual([closed[2], closed[3]], ['left', 'left']);
+  const again = [enter(0, 'RVWX'), enter(1, 'RVWX')];
+  await flush(t, 5000);
+  assert.ok(again.every((x) => x.open));
+  assert.ok(got[0].every((m) => m.l === undefined), 'nothing is left over from the last room');
+  t.mock.timers.reset();
 });
 
 test('room: missing capability is reported', async (t) => {
