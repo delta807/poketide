@@ -71,7 +71,7 @@ export class Session {
   #receive(pid, m) {
     if (this.closed) return;
     if (m.i) return this.#gotInputs(pid, m.i);
-    if (m.s) return this.#gotSnapshot(pid, m.s);
+    if (m.s && !m.t) return this.#gotSnapshot(pid, m.s);   // a handover carries a state too
     if (m.t === 'hi') {
       if (m.v !== PROTOCOL) { this.onProblem('version'); return; }
       this.peers.set(pid, String(m.uid));

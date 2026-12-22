@@ -67,7 +67,7 @@
 
   function resize() { const c = $('stage'), w = c.clientWidth, h = c.clientHeight; if (!w || !h) return; const k = 264 / Math.min(w, h); view.G.resize(Math.max(2, Math.round(w * k)), Math.max(2, Math.round(h * k))); if (screen === 'paused' && !lost) { view.update(S, 0, 'play'); view.draw(S); } }
   function frame(now) {
-    requestAnimationFrame(frame); const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; if (screen === 'paused' || lost) return; clock += dt; acc += dt;
+    requestAnimationFrame(frame); const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; if (screen === 'paused') Input.poll(); if (screen === 'paused' || lost) return; clock += dt; acc += dt;
     while (acc >= Sim.DT) { acc -= Sim.DT; Sim.step(S, screen === 'play' ? Input.read(clock) : { mx: 0 }); for (const e of S.events.splice(0)) if (screen === 'play') onEvent(e); }
     const quiet = screen === 'title' || screen === 'help'; view.update(S, dt, quiet ? 'title' : 'play'); view.draw(S); if (screen === 'play') hud(); if (endAt && clock > endAt) finish();
   }
@@ -80,7 +80,7 @@
     continue: () => (S.phase > 1 ? start(mode, { phase: S.phase, hitsTaken: S.hitsTaken, continues: S.continues + 1, time: S.time }) : start(mode)),
   };
   /* Browsers send no click for a second finger, so taps are read from the finger lifting. */
-  let tapped = 0;
+  let tapped = -Infinity;
   const tap = e => { const b = e.target.closest && e.target.closest('[data-go],[data-act]'); if (!b) return;
     if (e.type === 'click') { if (performance.now() - tapped < 500) return; } else { if (e.pointerType !== 'touch' || !b.contains(document.elementFromPoint(e.clientX, e.clientY))) return; tapped = performance.now(); } Audio.init(); Audio.play({ type: 'ui' }); if (b.dataset.go) start(b.dataset.go); else ACT[b.dataset.act](); b.blur(); };
   addEventListener('click', tap); addEventListener('pointerup', tap);

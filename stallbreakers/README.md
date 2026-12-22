@@ -48,6 +48,7 @@ computer plays for anyone who drops out, until they return.
 | `js/main.js` | Menus, camera, HUD and the display loop. |
 
 `node test/sim.mjs 200 1` plays 200 computer-only fights and prints balance numbers.
+`node --test test/handover.test.mjs` checks that the fight goes on when the host leaves the page.
 Open two tabs with `?net=loop&lag=80&loss=0.05` to try a room on one computer with a bad connection.
 
 ## Licences

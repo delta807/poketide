@@ -39,6 +39,7 @@
   }
   HH.Input = {
     attach, clear, get touch() { return usedTouch; },
+    poll: gamepad, // while paused nothing calls read(), and Start must still resume the fight
     read(t) {
       const g = gamepad(), kx = (keys.has('r') ? 1 : 0) - (keys.has('l') ? 1 : 0), down = st.down || keys.has('d') || g.down; if (!down) downAt = t;
       const o = { mx: st.mx || kx || g.mx, down, downHeldFor: t - downAt, jump: !!press.jump, hit: !!press.hit, dash: !!press.dash, jumpHeld: st.jumpHeld || keys.has('jump') || g.jump };
